@@ -1,5 +1,7 @@
 # Walmart sales analysis
 
+[View dashboard](Walmart_Sales_Project/images/Walmart_Sales_dashboard.pdf) · [Power BI source](Walmart_Sales_Project/powerbi/Walmart_Sales_Project.pbix) · [Analysis SQL](Walmart_Sales_Project/sql/03_analysis.sql)
+
 **Where should a retail operations team investigate demand spikes before allocating staff and inventory?**
 
 This portfolio project uses a Kaggle Walmart dataset, PostgreSQL and Power BI to compare weekly sales by store, store type and holiday status.
