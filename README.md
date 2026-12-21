@@ -1,5 +1,8 @@
 # Walmart sales analysis
 
+**[Karl Davis · All 10 projects](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio)**  
+[Ellie Receptionist](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/ellie) · [AI Research Workflow](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/research) · [n8n Waitlist](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/waitlist) · [Zayis Business Tools](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/zayis)
+
 [View dashboard](Walmart_Sales_Project/images/Walmart_Sales_dashboard.pdf) · [Power BI source](Walmart_Sales_Project/powerbi/Walmart_Sales_Project.pbix) · [Analysis SQL](Walmart_Sales_Project/sql/03_analysis.sql)
 
 **Where should a retail operations team investigate demand spikes before allocating staff and inventory?**
@@ -21,5 +24,3 @@ The original analysis reported roughly **$6.7 billion in sales** across the samp
 Aggregate sales to store and week before comparing locations. Join store attributes by store and external features by store and date. Check that total sales stay constant after each join. In Power BI, compare the weekly trend against the ranking and type breakdown.
 
 An average over individual sales rows can differ materially from average weekly revenue per store. Define the denominator before using either measure in a staffing plan.
-
-[More analytics and automation projects](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio)
