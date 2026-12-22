@@ -1,7 +1,7 @@
 # Walmart sales analysis
 
 **[Karl Davis · Project portfolio](https://github.com/kdavis46)**  
-[Zayis Lead Finder](https://github.com/kdavis46/zayis-lead-finder) · [Ellie Receptionist](https://github.com/kdavis46/ellie-receptionist) · [AI Research Workflow](https://github.com/kdavis46/ai-research-workflow) · [n8n Waitlist](https://github.com/kdavis46/n8n-waitlist-automation) · [Zayis Business Tools](https://github.com/kdavis46/zayis-business-tools)
+[Zayis Lead Finder](https://github.com/kdavis46/zayis-lead-finder) · [Ellie Receptionist](https://github.com/kdavis46/ellie-receptionist) · [n8n Waitlist](https://github.com/kdavis46/n8n-waitlist-automation) · [Zayis Business Tools](https://github.com/kdavis46/zayis-business-tools)
 
 [View dashboard](Walmart_Sales_Project/images/Walmart_Sales_dashboard.pdf) · [Power BI source](Walmart_Sales_Project/powerbi/Walmart_Sales_Project.pbix) · [Analysis SQL](Walmart_Sales_Project/sql/03_analysis.sql)
 
