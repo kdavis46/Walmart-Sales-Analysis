@@ -20,3 +20,10 @@
 The dashboard's **$15.98K** card averages department records. The staffing comparison first sums departments within each store and week. Matching external features by store and date preserved the full revenue total with zero unmatched store weeks.
 
 Seasonality and the mix of dates can affect the comparison. The observed gap is descriptive.
+
+
+## Where the average hides a staffing risk
+
+Store 35 sold $1,733,822.40 during the week dated November 25, 2011, up 119.21% from the preceding four-week average of $790,957.67. Check this location's holiday schedule and stock availability before applying a chain-wide staffing assumption.
+
+[Rank each store’s three largest spikes](Walmart_Sales_Project/sql/04_demand_spikes.sql) after loading the tables. The query uses LAG to check date coverage, a rolling average that excludes the current week and ROW_NUMBER to rank increases.
