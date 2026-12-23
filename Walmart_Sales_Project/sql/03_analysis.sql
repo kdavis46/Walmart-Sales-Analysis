@@ -1,39 +1,29 @@
--- 1. Weekly Sales Trend
-SELECT sale_date, SUM(weekly_sales) AS total_sales
-FROM sales
-GROUP BY sale_date
-ORDER BY sale_date;
+-- Establish the reporting grain before comparing demand.
+CREATE OR REPLACE TEMP VIEW store_week AS
+SELECT store, sale_date, bool_or(is_holiday) AS holiday, SUM(weekly_sales) AS revenue
+FROM sales GROUP BY store, sale_date;
 
--- 2. Sales by Store Type
-SELECT st.type, SUM(s.weekly_sales) AS total_sales
-FROM sales s
-JOIN stores st ON s.store = st.store
-GROUP BY st.type
-ORDER BY total_sales DESC;
+SELECT COUNT(*) AS department_weeks, SUM(weekly_sales) AS sales,
+       ROUND(AVG(weekly_sales),2) AS avg_department_week FROM sales;
 
--- 3. Holiday vs Non-Holiday
-SELECT is_holiday, AVG(weekly_sales) AS avg_sales
-FROM sales
-GROUP BY is_holiday;
+SELECT COUNT(*) AS store_weeks, ROUND(AVG(revenue),2) AS avg_store_week FROM store_week;
+SELECT holiday, COUNT(*) AS store_weeks, ROUND(AVG(revenue),2) AS avg_store_week
+FROM store_week GROUP BY holiday ORDER BY holiday;
 
--- 4. Top 10 Stores
-SELECT store, SUM(weekly_sales) AS total_sales
-FROM sales
-GROUP BY store
-ORDER BY total_sales DESC
-LIMIT 10;
+SELECT s.type, COUNT(DISTINCT w.store) AS stores, SUM(revenue) AS sales,
+       ROUND(100 * SUM(revenue) / SUM(SUM(revenue)) OVER (),2) AS share_pct,
+       ROUND(AVG(revenue),2) AS avg_store_week
+FROM store_week w JOIN stores s USING(store)
+GROUP BY s.type ORDER BY sales DESC;
 
--- 5. Monthly Sales Trend
-SELECT DATE_TRUNC('month', sale_date)::date AS month,
-       SUM(weekly_sales) AS total_sales
-FROM sales
-GROUP BY month
-ORDER BY month;
+SELECT store, SUM(revenue) AS sales, COUNT(*) AS weeks
+FROM store_week GROUP BY store ORDER BY sales DESC, store LIMIT 10;
 
--- 6. Avg Weekly Sales by Store Type (stronger)
-SELECT st.type,
-       AVG(s.weekly_sales) AS avg_weekly_sales
-FROM sales s
-JOIN stores st ON s.store = st.store
-GROUP BY st.type
-ORDER BY avg_weekly_sales DESC;
+SELECT sale_date, SUM(revenue) AS sales FROM store_week GROUP BY sale_date ORDER BY sale_date;
+SELECT date_trunc('month',sale_date)::date AS month, SUM(revenue) AS sales
+FROM store_week GROUP BY 1 ORDER BY 1;
+
+-- Sales totals should match the baseline. Check for unmatched feature rows.
+SELECT COUNT(*) AS joined_rows, COUNT(*) FILTER (WHERE f.store IS NULL) AS missing_features,
+       SUM(w.revenue) AS joined_sales
+FROM store_week w LEFT JOIN features f ON f.store=w.store AND f.feature_date=w.sale_date;

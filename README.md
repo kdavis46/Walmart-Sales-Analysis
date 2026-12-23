@@ -1,26 +1,20 @@
 # Walmart sales analysis
 
-**[Karl Davis · Project portfolio](https://github.com/kdavis46)**  
-[Zayis Lead Finder](https://github.com/kdavis46/zayis-lead-finder) · [Ellie Receptionist](https://github.com/kdavis46/ellie-receptionist) · [n8n Waitlist](https://github.com/kdavis46/n8n-waitlist-automation) · [Zayis Business Tools](https://github.com/kdavis46/zayis-business-tools)
+[Dashboard PDF](Walmart_Sales_Project/images/Walmart_Sales_dashboard.pdf) · [Power BI model](Walmart_Sales_Project/powerbi/Walmart_Sales_Project.pbix) · [PostgreSQL analysis](Walmart_Sales_Project/sql/03_analysis.sql) · [Run the project](Walmart_Sales_Project/README.md)
 
-[View dashboard](Walmart_Sales_Project/images/Walmart_Sales_dashboard.pdf) · [Power BI source](Walmart_Sales_Project/powerbi/Walmart_Sales_Project.pbix) · [Analysis SQL](Walmart_Sales_Project/sql/03_analysis.sql)
+**When should a district manager review staffing and inventory?** Across 45 stores, average weekly revenue was 7.8% higher in holiday weeks. Start by checking which stores consistently experience that lift before changing schedules. Revenue alone cannot determine labor hours.
 
-**Where should a retail operations team investigate demand spikes before allocating staff and inventory?**
+## Results from the Kaggle Walmart training data
 
-This portfolio project uses a Kaggle Walmart dataset, PostgreSQL and Power BI to compare weekly sales by store, store type and holiday status.
+| Measure | Result |
+| --- | ---: |
+| Sales across 421,570 department records | $6,737,218,987.11 |
+| Average per department, store and week | $15,981.26 |
+| Average per store and week across 6,435 observations | $1,046,964.88 |
+| Holiday week average per store (450 observations) | $1,122,887.89 |
+| Other weeks (5,985 observations) | $1,041,256.38 |
+| Share of sales from 22 Type A stores | 64.28% |
 
-## What stood out
+The dashboard's **$15.98K** card averages department records. The staffing comparison first sums departments within each store and week. Matching external features by store and date preserved the full revenue total with zero unmatched store weeks.
 
-The original analysis reported roughly **$6.7 billion in sales** across the sample. Type A stores contributed more than 60%. That makes them a useful starting point for investigating demand peaks. A large share can also reflect a larger store footprint.
-
-| Decision | Comparison | What to check |
-| --- | --- | --- |
-| Plan staffing | Holiday weeks versus ordinary weeks | Use the same stores and comparable dates |
-| Review store mix | Revenue share by type | Compare sales per active store and week |
-| Find outliers | Top ten stores by total sales | Check reporting coverage and seasonal spikes |
-
-## Analytical approach
-
-Aggregate sales to store and week before comparing locations. Join store attributes by store and external features by store and date. Check that total sales stay constant after each join. In Power BI, compare the weekly trend against the ranking and type breakdown.
-
-An average over individual sales rows can differ materially from average weekly revenue per store. Define the denominator before using either measure in a staffing plan.
+Seasonality and the mix of dates can affect the comparison. The observed gap is descriptive.

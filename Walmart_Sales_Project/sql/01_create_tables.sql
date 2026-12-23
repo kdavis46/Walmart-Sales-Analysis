@@ -1,13 +1,10 @@
-DROP TABLE IF EXISTS sales;
-DROP TABLE IF EXISTS features;
-DROP TABLE IF EXISTS stores;
-
 CREATE TABLE sales (
     store INT,
     dept INT,
     sale_date DATE,
     weekly_sales NUMERIC,
-    is_holiday BOOLEAN
+    is_holiday BOOLEAN,
+    PRIMARY KEY (store, dept, sale_date)
 );
 
 CREATE TABLE features (
@@ -22,11 +19,12 @@ CREATE TABLE features (
     markdown5 NUMERIC,
     cpi NUMERIC,
     unemployment NUMERIC,
-    is_holiday BOOLEAN
+    is_holiday BOOLEAN,
+    PRIMARY KEY (store, feature_date)
 );
 
 CREATE TABLE stores (
-    store INT,
+    store INT PRIMARY KEY,
     type VARCHAR(1),
     size INT
 );
