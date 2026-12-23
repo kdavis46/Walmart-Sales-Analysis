@@ -4,6 +4,8 @@
 
 **When should a district manager review staffing and inventory?** Across 45 stores, average weekly revenue was 7.8% higher in holiday weeks. Start by checking which stores consistently experience that lift before changing schedules. Revenue alone cannot determine labor hours.
 
+![Walmart weekly sales and store mix](preview.jpg)
+
 ## Results from the Kaggle Walmart training data
 
 | Measure | Result |
